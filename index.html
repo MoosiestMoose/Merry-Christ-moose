@@ -411,7 +411,8 @@ function fitImage() {
     if (!gameImage.naturalWidth) return;
 
     const availableWidth = imageContainer.clientWidth;
-    const availableHeight = window.innerHeight * 0.72;
+    const availableHeight =
+    window.innerHeight - imageContainer.getBoundingClientRect().top - 40;
 
     const scale = Math.min(
         availableWidth / gameImage.naturalWidth,
