@@ -317,7 +317,7 @@
             ? "door unlocked"
             : "door locked";
 
-        door.disabled = !unlocked;
+        door.disabled = false;
         door.dataset.day = day;
 
         door.innerHTML = `
@@ -328,11 +328,15 @@
             <span class="month">DEC</span>
         `;
 
-        if (unlocked) {
-            door.addEventListener("click", () => {
-                openGame(day);
-            });
-        }
+         door.addEventListener("click", () => {
+         
+             if (unlocked) {
+                 openGame(day);
+             } else {
+                 alert("The moose hasn't arrived yet!");
+             }
+         
+         });
 
         calendar.appendChild(door);
 
@@ -347,9 +351,9 @@
         const scene = scenes[day];
 
         if (!scene) {
-            alert("The moose hasn't arrived yet!");
-            return;
-        }
+             alert("The moose is running a little late. Check back soon!");
+             return;
+         }
 
         activeDay = day;
 
