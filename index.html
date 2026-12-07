@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christ-moose</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #142e28;
+        color: #f5e9d2;
+        font-family: Georgia, serif;
+        text-align: center;
+    }
+
+    header {
+        padding: 40px 20px 25px;
+    }
+
+    h1 {
+        font-size: clamp(36px, 7vw, 72px);
+        margin: 15px 0;
+    }
+
+    .moose {
+        font-size: 80px;
+    }
+
+    .subtitle {
+        font-size: 22px;
+        font-style: italic;
+    }
+
+    .intro {
+        font-size: 17px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 20px auto;
+    }
+
+    .calendar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+        max-width: 850px;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .door {
+        aspect-ratio: 1;
+        border: 1px solid #789184;
+        border-radius: 8px;
+        background: #23483c;
+        color: #f5e9d2;
+        font-family: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .number {
+        font-size: 36px;
+    }
+
+    .month {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .symbol {
+        font-size: 24px;
+    }
+
+    .locked {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .unlocked {
+        background: #913c3c;
+        border-color: #d6b77b;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .unlocked:hover {
+        transform: translateY(-4px);
+        background: #ad4949;
+    }
+
+    footer {
+        padding: 25px;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    @media (max-width: 600px) {
+        .calendar {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="moose">🫎</div>
+
+    <h1>Merry Christ-moose</h1>
+
+    <div class="subtitle">
+        An architectural Christmas adventure
+    </div>
+
+    <p class="intro">
+        A rogue moose has infiltrated an architect's
+        project portfolio. Every working day until
+        Christmas, he appears in a different
+        architectural scene.
+        <br><br>
+        15 days. 15 scenes. One elusive moose.
+        <br>
+        Can you find him?
+    </p>
+</header>
+
+<main class="calendar" id="calendar"></main>
+
+<footer>
+    Christmas 2026 · No moose were harmed in the making of this calendar.
+</footer>
+
+<script>
+
+    const days = [
+        4, 7, 8, 9, 10,
+        11, 14, 15, 16, 17,
+        18, 21, 22, 23, 24
+    ];
+
+    const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/London",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+    const calendar = document.getElementById("calendar");
+
+    days.forEach(day => {
+
+        const date = `2026-12-${String(day).padStart(2, "0")}`;
+        const unlocked = today >= date;
+
+        const door = document.createElement("button");
+
+        door.className = unlocked
+            ? "door unlocked"
+            : "door locked";
+
+        door.disabled = !unlocked;
+
+        door.innerHTML = `
+            <span class="symbol">${unlocked ? "🫎" : "🔒"}</span>
+            <span class="number">${day}</span>
+            <span class="month">DEC</span>
+        `;
+
+        if (unlocked) {
+            door.addEventListener("click", () => {
+                alert("The moose is coming soon!");
+            });
+        }
+
+        calendar.appendChild(door);
+    });
+
+</script>
+
+</body>
+</html>
