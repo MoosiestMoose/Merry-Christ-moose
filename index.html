@@ -28,8 +28,17 @@
         margin: 15px 0;
     }
 
-    .moose {
-        font-size: 80px;
+    .moose img {
+        width: 120px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .door-moose {
+        width: 45px;
+        height: 35px;
+        object-fit: contain;
+        vertical-align: middle;
     }
 
     .subtitle {
@@ -78,6 +87,10 @@
 
     .symbol {
         font-size: 24px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .locked {
@@ -165,11 +178,11 @@
     }
 
     .image-container {
-    width: 100%;
-    height: calc(90vh - 180px);
-    overflow: auto;
-    text-align: left;
-   }
+        width: 100%;
+        height: calc(90vh - 180px);
+        overflow: auto;
+        text-align: left;
+    }
 
     #gameImage {
         display: block;
@@ -200,7 +213,10 @@
 <body>
 
 <header>
-    <div class="moose">🫎</div>
+
+    <div class="moose">
+        <img src="moose.png" alt="Christmas moose">
+    </div>
 
     <h1>Merry Christ-moose</h1>
 
@@ -219,6 +235,7 @@
         <br>
         Can you find him?
     </p>
+
 </header>
 
 <main class="calendar" id="calendar"></main>
@@ -263,9 +280,9 @@
 
         4: {
             title: "The Railway Station",
-            image: "Ch4.png",
-            x: 35.8,
-            y: 29.5,
+            image: "Ch4.png?v=3",
+            x: 92.5,
+            y: 65,
             radius: 3
         }
 
@@ -322,21 +339,23 @@
 
         door.innerHTML = `
             <span class="symbol">
-                ${unlocked ? "🫎" : "🔒"}
+                ${unlocked
+                    ? '<img src="moose.png" class="door-moose" alt="Moose">'
+                    : "🔒"}
             </span>
             <span class="number">${day}</span>
             <span class="month">DEC</span>
         `;
 
-         door.addEventListener("click", () => {
-         
-             if (unlocked) {
-                 openGame(day);
-             } else {
-                 alert("The moose hasn't arrived yet!");
-             }
-         
-         });
+        door.addEventListener("click", () => {
+
+            if (unlocked) {
+                openGame(day);
+            } else {
+                alert("The moose hasn't arrived yet!");
+            }
+
+        });
 
         calendar.appendChild(door);
 
@@ -351,9 +370,9 @@
         const scene = scenes[day];
 
         if (!scene) {
-             alert("The moose is running a little late. Check back soon!");
-             return;
-         }
+            alert("The moose is running a little late. Check back soon!");
+            return;
+        }
 
         activeDay = day;
 
@@ -389,42 +408,42 @@
     // IMAGE ZOOM
     // ==========================================
 
-function zoomImage(amount) {
+    function zoomImage(amount) {
 
-    zoom = Math.max(1, Math.min(4, zoom + amount));
+        zoom = Math.max(1, Math.min(4, zoom + amount));
 
-    fitImage();
-}
+        fitImage();
+    }
 
-function resetZoom() {
+    function resetZoom() {
 
-    zoom = 1;
+        zoom = 1;
 
-    fitImage();
+        fitImage();
 
-    imageContainer.scrollTop = 0;
-    imageContainer.scrollLeft = 0;
-}
+        imageContainer.scrollTop = 0;
+        imageContainer.scrollLeft = 0;
+    }
 
-function fitImage() {
+    function fitImage() {
 
-    if (!gameImage.naturalWidth) return;
+        if (!gameImage.naturalWidth) return;
 
-    const availableWidth = imageContainer.clientWidth;
-    const availableHeight = imageContainer.clientHeight;
+        const availableWidth = imageContainer.clientWidth;
+        const availableHeight = imageContainer.clientHeight;
 
-    const scale = Math.min(
-        availableWidth / gameImage.naturalWidth,
-        availableHeight / gameImage.naturalHeight
-    );
+        const scale = Math.min(
+            availableWidth / gameImage.naturalWidth,
+            availableHeight / gameImage.naturalHeight
+        );
 
-    gameImage.style.width =
-        `${gameImage.naturalWidth * scale * zoom}px`;
-}
+        gameImage.style.width =
+            `${gameImage.naturalWidth * scale * zoom}px`;
+    }
 
-gameImage.addEventListener("load", fitImage);
+    gameImage.addEventListener("load", fitImage);
 
-window.addEventListener("resize", fitImage);
+    window.addEventListener("resize", fitImage);
 
     // ==========================================
     // FIND THE MOOSE
@@ -507,7 +526,7 @@ window.addEventListener("resize", fitImage);
     function showSuccess() {
 
         gameMessage.textContent =
-            "🎉 MOOSE FOUND! Merry Christ-moose! 🫎";
+            "🎉 MOOSE FOUND! Merry Christ-moose!";
 
         gameMessage.style.color = "#e8c66a";
     }
@@ -519,7 +538,7 @@ window.addEventListener("resize", fitImage);
 
                 const day = Number(door.dataset.day);
 
-                if (!door.disabled && hasFound(day)) {
+                if (door.classList.contains("unlocked") && hasFound(day)) {
 
                     door.classList.add("completed");
 
