@@ -165,11 +165,11 @@
     }
 
     .image-container {
-        width: 100%;
-        max-height: 72vh;
-        overflow: auto;
-        text-align: left;
-    }
+    width: 100%;
+    height: calc(90vh - 180px);
+    overflow: auto;
+    text-align: left;
+   }
 
     #gameImage {
         display: block;
@@ -411,8 +411,7 @@ function fitImage() {
     if (!gameImage.naturalWidth) return;
 
     const availableWidth = imageContainer.clientWidth;
-    const availableHeight =
-    window.innerHeight - imageContainer.getBoundingClientRect().top - 40;
+    const availableHeight = imageContainer.clientHeight;
 
     const scale = Math.min(
         availableWidth / gameImage.naturalWidth,
