@@ -385,22 +385,42 @@
     // IMAGE ZOOM
     // ==========================================
 
-    function zoomImage(amount) {
+function zoomImage(amount) {
 
-        zoom = Math.max(1, Math.min(4, zoom + amount));
+    zoom = Math.max(1, Math.min(4, zoom + amount));
 
-        gameImage.style.width = `${zoom * 100}%`;
-    }
+    fitImage();
+}
 
-    function resetZoom() {
+function resetZoom() {
 
-        zoom = 1;
+    zoom = 1;
 
-        gameImage.style.width = "100%";
+    fitImage();
 
-        imageContainer.scrollTop = 0;
-        imageContainer.scrollLeft = 0;
-    }
+    imageContainer.scrollTop = 0;
+    imageContainer.scrollLeft = 0;
+}
+
+function fitImage() {
+
+    if (!gameImage.naturalWidth) return;
+
+    const availableWidth = imageContainer.clientWidth;
+    const availableHeight = window.innerHeight * 0.72;
+
+    const scale = Math.min(
+        availableWidth / gameImage.naturalWidth,
+        availableHeight / gameImage.naturalHeight
+    );
+
+    gameImage.style.width =
+        `${gameImage.naturalWidth * scale * zoom}px`;
+}
+
+gameImage.addEventListener("load", fitImage);
+
+window.addEventListener("resize", fitImage);
 
     // ==========================================
     // FIND THE MOOSE
