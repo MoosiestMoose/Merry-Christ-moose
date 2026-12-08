@@ -20,18 +20,12 @@
     }
 
     header {
-        padding: 40px 20px 25px;
+        padding: 0 20px 5px;
     }
 
     h1 {
         font-size: clamp(36px, 7vw, 72px);
         margin: 15px 0;
-    }
-
-    .moose img {
-        width: 120px;
-        height: auto;
-        object-fit: contain;
     }
 
     .door-moose {
@@ -55,10 +49,10 @@
 
     .calendar {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 15px;
-        max-width: 850px;
-        margin: 20px auto;
+        max-width: 685px;
+        margin: 10px auto;
         padding: 20px;
     }
 
@@ -214,10 +208,6 @@
 
 <header>
 
-    <div class="moose">
-        <img src="moose.png" alt="Christmas moose">
-    </div>
-
     <h1>Merry Christ-moose</h1>
 
     <div class="subtitle">
@@ -230,7 +220,7 @@
         day until Christmas, he finds a new place
         to hide.
         <br><br>
-        15 days. 15 architectural adventures.
+        12 days. 12 architectural adventures.
         One elusive moose.
         <br>
         Can you find him?
@@ -278,7 +268,7 @@
 
     const scenes = {
 
-        4: {
+        9: {
             title: "The Railway Station",
             image: "Ch4.png?v=3",
             x: 92.5,
@@ -293,9 +283,9 @@
     // ==========================================
 
     const days = [
-        4, 7, 8, 9, 10,
-        11, 14, 15, 16, 17,
-        18, 21, 22, 23, 24
+        9, 10, 11, 14,
+        15, 16, 17, 18,
+        21, 22, 23, 24
     ];
 
     const dateParts = new Intl.DateTimeFormat("en-GB", {
